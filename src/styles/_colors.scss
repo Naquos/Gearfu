@@ -149,6 +149,16 @@
     --mat-sys-surface-variant: var(--color-surface-empty);
     --mat-sys-on-surface-variant: var(--color-white);
     --mat-sys-on-surface: var(--color-text-inverse);
+    --mat-select-panel-background-color: var(--color-surface-empty);
+    --mat-autocomplete-background-color: var(--color-surface-empty);
+    --mat-menu-container-color: var(--color-surface-empty);
+    --mat-option-selected-state-label-text-color: var(--color-text-primary);
+    --mat-option-selected-state-layer-color: var(--color-surface-soft-alt);
+    --mat-option-hover-state-layer-color: rgba(255, 255, 255, 0.08);
+    --mat-option-focus-state-layer-color: rgba(255, 255, 255, 0.12);
+    --mat-pseudo-checkbox-minimal-selected-checkmark-color: var(--color-text-primary);
+    --mat-menu-item-hover-state-layer-color: rgba(255, 255, 255, 0.08);
+    --mat-menu-item-focus-state-layer-color: rgba(255, 255, 255, 0.12);
     --mat-tab-inactive-label-text-color: var(--color-surface-muted);
     --mat-tab-active-label-text-color: var(--color-white);
     --mat-tab-active-focus-label-text-color: var(--color-white);

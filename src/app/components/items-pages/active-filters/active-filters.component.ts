@@ -22,6 +22,16 @@ interface ActiveChip {
 const MAITRISE_KEYS = ['feu', 'eau', 'terre', 'air', 'melee', 'distance', 'critique', 'dos', 'soin', 'berzerk'];
 const RESISTANCE_KEYS = ['feu', 'eau', 'terre', 'air'];
 const RARITY_KEYS = ['normal', 'rare', 'mythique', 'legendaire', 'souvenir', 'epique', 'relique'];
+const MAJOR_PRESENT_LABELS: Record<string, string> = {
+  ARMURE_DONNEE: 'armure-donnee',
+  ARMURE_RECUE: 'armure-recue',
+  CRITIQUE: 'critique',
+  PARADE: 'parade',
+  RESISTANCE_DOS: 'resistance-dos',
+  RESISTANCE_CRITIQUE: 'resistance-critique',
+  TACLE: 'tacle',
+  ESQUIVE: 'esquive',
+};
 const MAJOR_PRESENT_KEYS = ['PA', 'PM', 'PW', 'PO',
   'ARMURE_DONNEE', 'ARMURE_RECUE', 'CRITIQUE', 'PARADE',
   'RESISTANCE_DOS', 'RESISTANCE_CRITIQUE', 'TACLE', 'ESQUIVE',
@@ -52,7 +62,7 @@ export class ActiveFiltersComponent {
     this.collect(result, 'rarete-item.', RARITY_KEYS, this.rareteService.form as unknown as Record<string, BooleanField>, 'rarity');
     this.collect(result, 'filter-maitrises.', MAITRISE_KEYS, this.maitrisesService.form as unknown as Record<string, BooleanField>, 'maitrise', 'filter-maitrises.maitrises-elementaires');
     this.collect(result, 'filter-maitrises.', RESISTANCE_KEYS, this.resistancesService.form as unknown as Record<string, BooleanField>, 'resistance', 'filter-resistances.resistances-elementaires');
-    this.collect(result, 'major-present.', MAJOR_PRESENT_KEYS, this.majorPresentFormService.form as unknown as Record<string, BooleanField>, 'major-present');
+    this.collect(result, 'major-present.', MAJOR_PRESENT_KEYS, this.majorPresentFormService.form as unknown as Record<string, BooleanField>, 'major-present', undefined, MAJOR_PRESENT_LABELS);
 
     const min = Number(this.levelService.form.levelMin().value());
     const max = Number(this.levelService.form.levelMax().value());
@@ -71,11 +81,11 @@ export class ActiveFiltersComponent {
   });
 
   private collect(result: ActiveChip[], i18nPrefix: string, keys: string[], form: Record<string, BooleanField>,
-    group: string, prefix?: string): void {
+    group: string, prefix?: string, labels?: Record<string, string>): void {
     for (const key of keys) {
       const field = form[key]();
       if (field.value()) {
-        result.push({ id: `${group}-${key}`, label: i18nPrefix + key, prefix, remove: () => field.value.set(false) });
+        result.push({ id: `${group}-${key}`, label: i18nPrefix + (labels?.[key] ?? key), prefix, remove: () => field.value.set(false) });
       }
     }
   }
