@@ -1,7 +1,7 @@
 import { inject, Injectable } from "@angular/core";
 import { BehaviorSubject, from, map, Observable, shareReplay, tap } from "rxjs";
 import { SortLevel } from "../../models/data/sortLevel";
-import { GEARFU_RESOURCES_URL } from "../../models/utils/utils";
+import { GEARFU_SPELLS_RESOURCES_URL } from "../../models/utils/utils";
 import { CompressionService } from "../compression/compressionService";
 
 @Injectable({providedIn: 'root'})
@@ -16,7 +16,7 @@ export class SortLevelService {
      * Utilise un cache pour éviter les chargements multiples
      */
     public load(): Observable<void> {
-        return this.compressionService.decompressGzipJson<SortLevel[]>(GEARFU_RESOURCES_URL + 'sortsLevel.json.gz').pipe(
+        return this.compressionService.decompressGzipJson<SortLevel[]>(GEARFU_SPELLS_RESOURCES_URL + 'sortsLevel.json.gz').pipe(
             tap(data => {
                 this.sortsLevel.next(data);
             }),

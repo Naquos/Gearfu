@@ -1,6 +1,63 @@
 import { SortIdEnum } from "../enum/sortIdEnum";
 import { DescriptionSort } from "./descriptionSort";
 
+export const sortPassifCommunBellaphon: DescriptionSort[] = [{
+    id: SortIdEnum.FLUCTUATION,
+    gfxId: SortIdEnum.FLUCTUATION,
+    name: {
+        fr: "Fluctuation",
+        en: "Fluctuation",
+        es: "Fluctuación",
+        pt: "Flutuação"
+    },
+    description: {
+        fr: "Lorsqu'un combattant se frotte à un autre, une énergie se transmet forcément de l'un à l'autre. Le concept de ce passif réside dans l'utilisation détournée de cette énergie, à des fins brutales.",
+        en: "When one fighter rubs against another, energy is inevitably transmitted from one to the other. The concept of this passive lies in the diverted use of this energy, for brutal purposes.",
+        es: "Cuando un luchador se frota contra otro, la energía se transmite inevitablemente de uno a otro. El concepto de este pasivo radica en el uso desviado de esta energía, con fines brutales.",
+        pt: "Quando um lutador se esfrega contra outro, a energia é inevitavelmente transmitida de um para o outro. O conceito deste passivo reside no uso desviado dessa energia, para fins brutais."
+    },
+    urls: {
+        fr: "",
+        en: "",
+        es: "",
+        pt: ""
+    },
+    PA: 0,
+    PW: 0,
+    PM: 0,
+    NotLDV: false,
+    POModifiable: false,
+    Ligne: false,
+    PorteeMin: 0,
+    PorteeMax: 0,
+    effect_normal: {
+        fr: "Lorsque vous esquivez une cible :\nAvec pertes : Sur la cible Fluctuation (+10Niv)\n Sans perte : Sur la cible Fluctuation (+15Niv)\nLorsque vous taclez une cible: Fluctuation (+15 Niv)\nAux cibles terminant leur tour à votre contact : Fulctuation (+20 Niv.)",
+        en: "When you evade a target:\nWith losses: On the target Fluctuation (+10Lvl)\n Without loss: On the target Fluctuation (+15Lvl)\nWhen you tackle a target: Fluctuation (+15 Lvl)\nTo targets ending their turn in your contact: Fluctuation (+20 Lvl.)",
+        es: "Cuando evades un objetivo:\nCon pérdidas: En el objetivo Fluctuación (+10Niv)\n Sin pérdida: En el objetivo Fluctuación (+15Niv)\nCuando tacleas a un objetivo: Fluctuación (+15 Niv)\nA los objetivos que terminan su turno en tu contacto: Fluctuación (+20 Niv.)",
+        pt: "Quando você evade um alvo:\nCom perdas: No alvo Flutuação (+10Niv)\n Sem perda: No alvo Flutuação (+15Niv)\nQuando você tacleia um alvo: Flutuação (+15 Niv)\nPara alvos que terminam seu turno em seu contato: Flutuação (+20 Niv.)"
+    },
+    effect_critical: {
+        fr: "",
+        en: "",
+        es: "",
+        pt: ""
+    },
+    normalEffect: {
+        fr: [],
+        en: [],
+        es: [],
+        pt: []
+    },
+    criticalEffect: {
+        fr: [],
+        en: [],
+        es: [],
+        pt: []
+    },
+    levelUnlock: 0
+}
+];
+
 export const sortPassifCommun: DescriptionSort[] = [
     {
         id: SortIdEnum.CARNAGE,

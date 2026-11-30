@@ -9,9 +9,12 @@ Features:
  - logs HTTP status, redirection chain, content size
  - saves error pages to data/errors for debugging
  - configurable delays between requests (default 8-10s)
+ - optional --force-refresh to re-download all files
+ - estimated remaining time per class across languages and overall
 """
 
 import os
+import sys
 import time
 import random
 import requests
@@ -26,7 +29,8 @@ CLASS_PATHS = {
     "pt": "/pt/mmorpg/enciclopedia/classes/"
 }
 # classes list (use the list you want)
-CLASS_IDS = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,19]
+# --force-refresh pour forcer le re-téléchargement de tous les fichiers
+CLASS_IDS = [11,12,13,20]
 # CLASS_IDS = [6, 18, 3, 19, 8, 2, 4, 16, 5,14]
 
 HEADERS = {
@@ -46,6 +50,9 @@ ALLOW_REDIRECTS = True
 # Delay between requests to avoid ban (configurable)
 DELAY_MIN = 8
 DELAY_MAX = 10
+
+# Force refresh flag (--force-refresh parameter)
+FORCE_REFRESH = False
 
 # ---------------- session ----------------
 session = requests.Session()
@@ -69,12 +76,43 @@ def save_text(path, text):
         f.write(text)
 
 def is_downloaded(path):
+    if FORCE_REFRESH:
+        return False
     return os.path.isfile(path) and os.path.getsize(path) > 0
 
 def random_delay():
     s = random.randint(DELAY_MIN, DELAY_MAX)
     print(f"   > Attente {s} secondes...")
     time.sleep(s)
+
+def format_duration(seconds):
+    hours, seconds = divmod(round(seconds), 3600)
+    minutes, seconds = divmod(seconds, 60)
+    return f"{hours:02d} h {minutes:02d} min {seconds:02d} s"
+
+def report_progress(durations):
+    """Estimate remaining work from completed class/language durations."""
+    all_durations = [duration for samples in durations.values() for duration in samples]
+    print("\n[Progression] Temps restant estimé (traitement, erreurs comprises) :")
+    if not all_durations:
+        print("  Estimation disponible après la première classe traitée.")
+        return
+
+    global_average = sum(all_durations) / len(all_durations)
+    total_remaining = 0
+    for class_id, samples in durations.items():
+        total_runs = len(CLASS_PATHS) * CLASS_IDS.count(class_id)
+        remaining_runs = total_runs - len(samples)
+        average = sum(samples) / len(samples) if samples else global_average
+        remaining = remaining_runs * average
+        total_remaining += remaining
+        print(f"  Classe {class_id} : {format_duration(remaining)} ({len(samples)}/{total_runs} traitements)")
+
+    print(f"  Total : {format_duration(total_remaining)}\n")
+
+def record_progress(durations, class_id, started):
+    durations[class_id].append(time.monotonic() - started)
+    report_progress(durations)
 
 def is_html_response(resp):
     ctype = resp.headers.get("Content-Type","").lower()
@@ -149,8 +187,16 @@ def extract_spell_id_from_url(url):
 
 # ---------------- main download loop ----------------
 def main():
+    global FORCE_REFRESH
+    
+    if "--force-refresh" in sys.argv:
+        FORCE_REFRESH = True
+        print("[INFO] Mode --force-refresh activé: tous les fichiers seront re-téléchargés")
+    
     ensure_dir(DATA_DIR)
     ensure_dir(ERROR_DIR)
+    durations = {class_id: [] for class_id in CLASS_IDS}
+    report_progress(durations)
 
     for lang, class_path in CLASS_PATHS.items():
         print("\n" + "="*60)
@@ -165,6 +211,7 @@ def main():
         ensure_dir(spells_dir)
 
         for class_id in CLASS_IDS:
+            class_started = time.monotonic()
             class_path_file = os.path.join(classes_dir, f"{class_id}.html")
             if is_downloaded(class_path_file):
                 print(f"[Class] Already downloaded, reusing: {class_path_file}")
@@ -177,6 +224,7 @@ def main():
                 resp = fetch_with_retries(class_url)
                 if resp is None:
                     print(f"[ERROR] Impossible de télécharger {class_url} (request failed)")
+                    record_progress(durations, class_id, class_started)
                     continue
 
                 log_response_info(resp)
@@ -194,6 +242,7 @@ def main():
                     print(f"  -> Unexpected content-type for class page: {resp.headers.get('Content-Type')}. Saved to errors.")
                     err_path = os.path.join(ERROR_DIR, f"class_{lang}_{class_id}_badcontent.bin")
                     save_bytes(err_path, resp.content)
+                    record_progress(durations, class_id, class_started)
                     continue
 
             # parse class html and extract spell links
@@ -236,6 +285,8 @@ def main():
                     print(f"      -> Unexpected content-type for spell: {sresp.headers.get('Content-Type')}. Saved to errors.")
                     err_name = f"spell_{lang}_{extract_spell_id_from_url(spell_url)}_badcontent.bin"
                     save_bytes(os.path.join(ERROR_DIR, err_name), sresp.content)
+
+            record_progress(durations, class_id, class_started)
 
     print("\nDownload complete. Check data/ and data/errors/ for results.")
 

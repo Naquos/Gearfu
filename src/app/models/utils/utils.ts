@@ -1,3 +1,4 @@
+import { isDevMode } from "@angular/core";
 import { EffetMaitrisesChassesEnum } from "../enum/effetMaitrisesChassesEnum";
 import { EffetResistancesChassesEnum } from "../enum/effetResistancesChassesEnum";
 import { IdActionsEnum } from "../enum/idActionsEnum";
@@ -8,6 +9,9 @@ export const ID_MAITRISES_MODIFIABLES = -50000;
 export const ID_RESISTANCES_MODIFIABLES = -60000;
 export const NO_BUILD = "no-build";
 export const GEARFU_RESOURCES_URL = "https://raw.githubusercontent.com/Naquos/Gearfu-resources/main/";
+export const GEARFU_SPELLS_RESOURCES_URL = isDevMode()
+    ? "/assets/gearfu-resources/"
+    : GEARFU_RESOURCES_URL;
 
 export const LEVEL_RATIOS_CHASSE = [
     { maxLevel: 36, ratio: truncate2(EffetMaitrisesChassesEnum.LEVEL_1 / EffetResistancesChassesEnum.LEVEL_1) },

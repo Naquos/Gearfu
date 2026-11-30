@@ -5,6 +5,7 @@
 /tmp
 /out-tsc
 /bazel-out
+/.local-resources
 
 # Node
 /node_modules

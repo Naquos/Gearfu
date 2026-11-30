@@ -5,13 +5,14 @@ import { TranslateService } from "@ngx-translate/core";
 import { ClasseFormService } from "../form-signal/classeFormService";
 import { Sort } from "../../models/data/sort";
 import { DescriptionSort } from "../../models/data/descriptionSort";
-import { sortNeutreCommun, sortPassifCommun } from "../../models/data/sort-communs";
+import { sortNeutreCommun, sortPassifCommun, sortPassifCommunBellaphon } from "../../models/data/sort-communs";
 import { SpellEffectService } from "../spellEffectService";
 import { SortLevelService } from "./sortLevelService";
 import { LevelUnlockSort } from "../../models/data/levelUnlockSort";
 import { SortLevel } from "../../models/data/sortLevel";
-import { GEARFU_RESOURCES_URL } from "../../models/utils/utils";
+import { GEARFU_SPELLS_RESOURCES_URL } from "../../models/utils/utils";
 import { CompressionService } from "../compression/compressionService";
+import { ClassIdEnum } from "../../models/enum/classIdEnum";
 
 @Injectable({ providedIn: 'root' })
 export class SortService {
@@ -24,16 +25,16 @@ export class SortService {
     private readonly sorts = new BehaviorSubject<Sort[]>([]);
     public readonly sorts$ = this.sorts.asObservable();
     public readonly sortsClasse = toSignal(combineLatest([this.sorts$, this.classeFormService.classe$, this.sortLevelService.sortsLevel$]).pipe(
-        map(([sorts, idClasse, sortLevel]): [Sort | undefined, SortLevel | undefined] => {
+        map(([sorts, idClasse, sortLevel]): [Sort | undefined, SortLevel | undefined, number | undefined] => {
             const _sorts = sorts.filter(sort => sort.idClasse === idClasse)[0]
             const _sortLevel = sortLevel.filter(sort => sort.idClasse === idClasse)[0];
-            return [_sorts, _sortLevel]
+            return [_sorts, _sortLevel, idClasse]
         }),
-        map(([sorts, sortLevel]) => {
+        map(([sorts, sortLevel, idClasse]) => {
             return sorts ? {
                 ...sorts,
                 sortActifs: [...this.setUnlockedSortLevels([...sorts.sortActifs, ...sortNeutreCommun], sortLevel?.sortActifs || [])],
-                sortPassifs: [...this.setUnlockedSortLevels([...sorts.sortPassifs, ...sortPassifCommun], sortLevel?.sortPassifs || [])],
+                sortPassifs: [...this.setUnlockedSortLevels([...sorts.sortPassifs, ...(idClasse === ClassIdEnum.Bellaphone ? sortPassifCommunBellaphon : sortPassifCommun)], sortLevel?.sortPassifs || [])],
                 sortElementaires: {
                     feu: [...this.setUnlockedSortLevels([...sorts.sortElementaires.feu], sortLevel?.sortElementaires.feu || [])],
                     eau: [...this.setUnlockedSortLevels([...sorts.sortElementaires.eau], sortLevel?.sortElementaires.eau || [])],
@@ -61,7 +62,7 @@ export class SortService {
      * Utilise un cache pour éviter les chargements multiples
      */
     public load(): Observable<void> {
-        return this.compressionService.decompressGzipJson<{ imageDict: Record<string, string>, classes: Sort[] }>(GEARFU_RESOURCES_URL + 'sorts_1.91.json.gz').pipe(
+        return this.compressionService.decompressGzipJson<{ imageDict: Record<string, string>, classes: Sort[] }>(GEARFU_SPELLS_RESOURCES_URL + 'sorts_1.91.json.gz').pipe(
             tap(data => {
                 this.spellEffectService.setImageDictionary(data.imageDict);
                 this.sorts.next(data.classes);

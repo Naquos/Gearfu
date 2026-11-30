@@ -14,7 +14,7 @@ export class SpellEffectService {
    * Décompresse les données RLE pour obtenir les valeurs d'un niveau spécifique
    * @param rleData Format: [[valeurs, start, end], ...]
    * @param level Niveau du sort (0-245)
-   * @returns Les valeurs numériques pour ce niveau
+   * @returns Les valeurs pour ce niveau
    */
   private decompressRLE(rleData: [string[], string, string][], level: number): string[] {
     for (const [values, start, end] of rleData) {
@@ -60,11 +60,9 @@ export class SpellEffectService {
     // 1. Décompresser les valeurs pour ce niveau
     const values = this.decompressRLE(rleData, level);
 
-    // 2. Remplacer les placeholders d'images
-    let result = this.replaceImagePlaceholders(template);
-
-    // 3. Remplacer les placeholders de valeurs
-    result = this.replaceValuePlaceholders(result, values);
+    // Remplacer les images en dernier traite aussi les tokens contenus dans les valeurs RLE.
+    let result = this.replaceValuePlaceholders(template, values);
+    result = this.replaceImagePlaceholders(result);
 
     return result;
   }

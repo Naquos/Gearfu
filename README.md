@@ -7,10 +7,10 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 To start a local development server, run:
 
 ```bash
-ng serve
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The start hook copies `sorts_1.91.json.gz` and `sortsLevel.json.gz` from the sibling `Gearfu-resources` repository. In development, Gearfu loads those local files; production builds continue to use the published resources. After editing either source file, run `npm run prestart` to sync it again. Open `http://localhost:4200/` once the server is running.
 
 ## Code scaffolding
 

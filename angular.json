@@ -63,7 +63,23 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "assets": [
+                {
+                  "glob": "**/*",
+                  "input": "public"
+                },
+                {
+                  "glob": "sorts_1.91.json.gz",
+                  "input": ".local-resources",
+                  "output": "assets/gearfu-resources"
+                },
+                {
+                  "glob": "sortsLevel.json.gz",
+                  "input": ".local-resources",
+                  "output": "assets/gearfu-resources"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
