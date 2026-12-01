@@ -484,7 +484,7 @@ export class ItemsService {
             maitrise: 0,
             resistance: 0,
             isCraftable: false,
-            isElevage: this.idElevageItemsSet.has(x.definition.item.id),
+            isElevage: x.definition.item.baseParameters.itemTypeId === ItemTypeDefinitionEnum.PORTE_BONHEUR,
             isCroupier: this.idCroupierItemsSet.has(x.definition.item.id),
             mobDropable: [],
             bossDropable: [],

@@ -2,7 +2,7 @@
 #       SCRAPER WAKFU — PHASE 1 : TÉLÉCHARGEMENT DES DONNÉES
 # ================================================================
 
-$maxPage   = 37
+$maxPage   = 36
 $dataDir   = Join-Path $PSScriptRoot "data"
 $mobIdsFile = Join-Path $dataDir "mob_ids.json"
 
@@ -79,6 +79,20 @@ $downloaded = 0
 $skipped    = 0
 $errors     = 0
 
+$startTime = Get-Date
+
+# Estimation basée sur les monstres réellement téléchargés (les ignorés sont quasi instantanés)
+function Get-TimeInfo {
+    $elapsed   = (Get-Date) - $startTime
+    $processed = $counter - $skipped
+    if ($processed -lt 1) { return "Temps écoulé : $($elapsed.ToString('hh\:mm\:ss')) | Temps restant : calcul en cours..." }
+
+    $avg       = $elapsed.TotalSeconds / $processed
+    $remaining = [timespan]::FromSeconds($avg * ($total - $counter))
+    $eta       = (Get-Date) + $remaining
+    return "Écoulé : $($elapsed.ToString('hh\:mm\:ss')) | Moy./mob : $([math]::Round($avg, 1))s | Restant (théorique) : $([math]::Floor($remaining.TotalHours))h$($remaining.ToString('mm\:ss')) | Fin estimée : $($eta.ToString('dd/MM HH:mm'))"
+}
+
 Write-Host "`n[PHASE 2] Téléchargement des pages HTML ($total monstres × $($languageUrls.Count) langues)..."
 
 foreach ($idMob in $allMobIds) {
@@ -104,6 +118,7 @@ foreach ($idMob in $allMobIds) {
     }
 
     Write-Host "[PHASE 2] [$counter / $total] Mob $idMob — $($missingLangs.Count) langue(s) manquante(s) : $($missingLangs -join ', ')"
+    Write-Host "  $(Get-TimeInfo)"
 
     $langIndex = 0
     foreach ($lang in $missingLangs) {
@@ -137,10 +152,13 @@ foreach ($idMob in $allMobIds) {
 #   RÉSUMÉ
 # ================================================================
 
+$totalDuration = (Get-Date) - $startTime
+
 Write-Host "`n[RÉSUMÉ PHASE 2]"
 Write-Host "  Monstres parcourus         : $total"
 Write-Host "  Monstres ignorés (complets) : $skipped"
 Write-Host "  Fichiers téléchargés        : $downloaded"
 Write-Host "  Erreurs                     : $errors"
+Write-Host "  Durée totale                : $([math]::Floor($totalDuration.TotalHours))h$($totalDuration.ToString('mm\:ss'))"
 Write-Host "`nDonnées brutes stockées dans : $dataDir"
 Write-Host "Lancez process.ps1 pour extraire les données."
