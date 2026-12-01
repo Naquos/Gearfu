@@ -1,4 +1,4 @@
-import { Component, inject, input, ViewContainerRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, input, ViewContainerRef, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { ImageService } from '../../../services/imageService';
 import { ChasseFormService } from '../../../services/form-signal/chasseFormService';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -45,6 +45,7 @@ export class EnchantementChassesComponent extends AbstractDestroyService {
     private readonly tooltipService = inject(TooltipService<DescriptionSublimationType>);
     private readonly viewContainerRef = inject(ViewContainerRef);
     private readonly levelFormService = inject(LevelFormService);
+    private readonly changeDetectorRef = inject(ChangeDetectorRef);
     private itemLevels = new Map<number, number>();
 
     protected readonly imageService = inject(ImageService);
@@ -64,7 +65,8 @@ export class EnchantementChassesComponent extends AbstractDestroyService {
         super();
         this.levelFormService.level$.pipe(takeUntil(this.destroy$)).subscribe(level => {
             this.maxLevel = maxChasseLevel(level);
-            this.level = Math.max(this.level, this.maxLevel);
+            this.level = this.maxLevel;
+            this.changeDetectorRef.markForCheck();
         });
     }
 
