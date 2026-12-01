@@ -1,3 +1,4 @@
 ./monstres*
 *.json
 data/
+data_items/
