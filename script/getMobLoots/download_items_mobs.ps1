@@ -9,7 +9,7 @@ $dataDir     = Join-Path $PSScriptRoot "data_items"
 $itemIdsFile = Join-Path $dataDir "item_ids.json"
 
 # Parametres de la recherche
-$baseListUrl = "https://www.wakfu.com/fr/mmorpg/encyclopedie/armures?text=&level_min=55&level_max=65&rarities[0]=2&rarities[1]=3&page="
+$baseListUrl = "https://www.wakfu.com/fr/mmorpg/encyclopedie/armures?text=&level_min=55&level_max=65&rarities[0]=2&rarities[1]=3&rarities[2]=5&rarities[3]=7&page="
 
 # Creer le dossier data_items si necessaire
 if (-not (Test-Path $dataDir)) {

@@ -117,7 +117,8 @@
         "actifs": "Filtros activos:",
         "tout-effacer": "Borrar todo",
         "retirer": "Quitar este filtro",
-        "options": "Opciones"
+        "options": "Opciones",
+        "exclure": "Excluir"
     },
     "filter-maitrises": {
         "maitrises-elementaires": "Dominio",

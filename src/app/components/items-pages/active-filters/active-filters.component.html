@@ -4,7 +4,7 @@
     @for (chip of chips(); track chip.id) {
     <button type="button" class="chip" (click)="chip.remove()">
         @if (chip.prefix) { <span class="prefix">{{ chip.prefix | translate }}</span> }
-        {{ chip.id === 'level' ? chip.label : (chip.label | translate) }}
+        {{ chip.id === 'level' || chip.id === 'search' ? chip.label : (chip.label | translate) }}
         <mat-icon fontIcon="close" aria-hidden="true"></mat-icon>
         <span class="sr-only">{{ "filters.retirer" | translate }}</span>
     </button>

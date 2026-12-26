@@ -12,6 +12,7 @@ import { OnlyNoSecondaryFormService } from "./form-signal/onlyNoSecondaryFormSer
 import { OnlyNoElemFormService } from "./form-signal/onlyNoElemFormService";
 import { ReverseFormService } from "./form-signal/reverseFormService";
 import { ObtentionFormService } from "./form-signal/obtentionFormService";
+import { DisplayFavorisFormService } from "./form-signal/displayFavorisFormService";
 
 @Injectable({ providedIn: 'root' })
 export class ResetFormService {
@@ -29,6 +30,7 @@ export class ResetFormService {
     private readonly sortChoiceFormService = inject(SortChoiceFormService);
     private readonly reverseFormService = inject(ReverseFormService);
     private readonly dropCraftableFormService = inject(ObtentionFormService);
+    private readonly displayFavorisFormService = inject(DisplayFavorisFormService);
 
     public resetAllForms(): void {
         this.itemLevelFormService.setDefaultValue();
@@ -44,5 +46,6 @@ export class ResetFormService {
         this.sortChoiceFormService.setDefaultValue();
         this.reverseFormService.setDefaultValue();
         this.dropCraftableFormService.setDefaultValue();
+        this.displayFavorisFormService.setDefaultValue();
     }
 }
