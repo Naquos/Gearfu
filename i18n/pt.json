@@ -117,7 +117,8 @@
         "actifs": "Filtros ativos:",
         "tout-effacer": "Limpar tudo",
         "retirer": "Remover este filtro",
-        "options": "Opções"
+        "options": "Opções",
+        "exclure": "Excluir"
     },
     "filter-maitrises": {
         "maitrises-elementaires": "Maestria",
