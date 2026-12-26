@@ -14,6 +14,7 @@ describe('HistoricsPieceComponent', () => {
 
     fixture = TestBed.createComponent(HistoricsPieceComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('historic', '');
     fixture.detectChanges();
   });
 

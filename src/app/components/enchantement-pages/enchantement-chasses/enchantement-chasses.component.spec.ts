@@ -1,3 +1,4 @@
+import type { Mock } from "vitest";
 import { TestBed } from '@angular/core/testing';
 import { BehaviorSubject, of } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
@@ -11,11 +12,11 @@ import { EnchantementChassesComponent } from './enchantement-chasses.component';
 
 describe('EnchantementChassesComponent', () => {
     let characterLevel: BehaviorSubject<number>;
-    let applyEffect: jasmine.Spy;
+    let applyEffect: Mock;
 
     beforeEach(async () => {
         characterLevel = new BehaviorSubject(100);
-        applyEffect = jasmine.createSpy('applyEffect');
+        applyEffect = vi.fn().mockName('applyEffect');
 
         await TestBed.configureTestingModule({
             imports: [EnchantementChassesComponent],
@@ -57,7 +58,7 @@ describe('EnchantementChassesComponent', () => {
         const state = TestBed.inject(EnchantementStateService);
         state.chooseEffet(state.effetsDescription[0]);
         fixture.componentInstance['applyEffet'](0, 0, 230);
-        expect(applyEffect).toHaveBeenCalledWith(0, 0, jasmine.objectContaining({ lvl: 6 }));
+        expect(applyEffect).toHaveBeenCalledWith(0, 0, expect.objectContaining({ lvl: 6 }));
     });
 
     it('updates the selection when a saved or changed character level decreases and increases', async () => {

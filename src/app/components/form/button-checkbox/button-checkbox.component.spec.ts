@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormControl } from '@angular/forms';
 
 import { ButtonCheckboxComponent } from './button-checkbox.component';
 
@@ -13,6 +14,7 @@ describe('ButtonCheckboxComponent', () => {
     .compileComponents();
 
     fixture = TestBed.createComponent(ButtonCheckboxComponent);
+    fixture.componentRef.setInput('control', new FormControl(false, { nonNullable: true }));
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

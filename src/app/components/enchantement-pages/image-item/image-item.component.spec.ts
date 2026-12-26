@@ -14,6 +14,7 @@ describe('ImageItemComponent', () => {
 
     fixture = TestBed.createComponent(ImageItemComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('backgroundItemType', 'test.png');
     fixture.detectChanges();
   });
 

@@ -100,25 +100,24 @@
           "builder": "@angular/build:extract-i18n"
         },
         "test": {
-          "builder": "@angular/build:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
+            "browsers": ["chromiumHeadless"],
+            "setupFiles": [
+              "src/test-setup.ts"
             ],
-            "tsConfig": "tsconfig.spec.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
+            "coverageInclude": [
+              "src/app/**/*.ts"
             ],
-            "styles": [
-              "@angular/material/prebuilt-themes/azure-blue.css",
-              "src/styles.scss"
+            "coverageExclude": [
+              "src/**/*.spec.ts",
+              "src/**/*.d.ts"
             ],
-            "scripts": []
+            "coverageThresholds": {
+              "statements": 80,
+              "lines": 80
+            },
+            "tsConfig": "tsconfig.spec.json"
           }
         },
         "deploy": {

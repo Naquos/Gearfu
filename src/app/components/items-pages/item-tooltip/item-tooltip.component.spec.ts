@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { createTestItem } from '../../../../test-fixtures';
 
 import { ItemTooltipComponent } from './item-tooltip.component';
 
@@ -14,6 +15,7 @@ describe('ItemTooltipComponent', () => {
 
     fixture = TestBed.createComponent(ItemTooltipComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('item', createTestItem());
     fixture.detectChanges();
   });
 

@@ -1,18 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MalusPresentComponent } from './malus-present.component';
 
-import { MajorPresentComponent } from './malus-present.component';
-
-describe('MajorPresentComponent', () => {
-  let component: MajorPresentComponent;
-  let fixture: ComponentFixture<MajorPresentComponent>;
+describe('MalusPresentComponent', () => {
+  let component: MalusPresentComponent;
+  let fixture: ComponentFixture<MalusPresentComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MajorPresentComponent]
+      imports: [MalusPresentComponent]
     })
       .compileComponents();
 
-    fixture = TestBed.createComponent(MajorPresentComponent);
+    fixture = TestBed.createComponent(MalusPresentComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

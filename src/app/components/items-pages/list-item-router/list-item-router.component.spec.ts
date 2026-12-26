@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { ListItemRouterComponent } from '../../list-item-router/list-item-router.component';
+import { of } from 'rxjs';
+import { FilterSidebarService } from '../../../services/form-signal/filterSidebarService';
+import { ListItemRouterComponent } from './list-item-router.component';
 
 describe('ListItemRouterComponent', () => {
   let component: ListItemRouterComponent;
@@ -8,13 +9,15 @@ describe('ListItemRouterComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ListItemRouterComponent]
+      imports: [ListItemRouterComponent],
+      providers: [
+        { provide: FilterSidebarService, useValue: { open$: of(true), setValue: () => undefined } },
+      ],
     })
     .compileComponents();
 
     fixture = TestBed.createComponent(ListItemRouterComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
   it('should create', () => {

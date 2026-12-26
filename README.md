@@ -38,11 +38,19 @@ This will compile your project and store the build artifacts in the `dist/` dire
 
 ## Running unit tests
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+The unit tests run with [Vitest](https://vitest.dev/) in headless Chromium. Install the browser once after installing dependencies:
 
 ```bash
-ng test
+npx playwright install chromium
 ```
+
+Run the tests and generate an application-wide coverage report:
+
+```bash
+npm test -- --watch=false --coverage
+```
+
+The HTML report is available in `coverage/`. The coverage run requires at least 80% of statements and lines across the application; branch and function coverage are also reported. Alternatively, set `CHROME_BIN` to an existing Chrome executable.
 
 ## Running end-to-end tests
 

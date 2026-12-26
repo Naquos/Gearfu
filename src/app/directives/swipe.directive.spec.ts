@@ -1,8 +1,9 @@
+import { TestBed } from '@angular/core/testing';
 import { SwipeDirective } from './swipe.directive';
 
 describe('SwipeDirective', () => {
   it('should create an instance', () => {
-    const directive = new SwipeDirective();
+    const directive = TestBed.runInInjectionContext(() => new SwipeDirective());
     expect(directive).toBeTruthy();
   });
 });
