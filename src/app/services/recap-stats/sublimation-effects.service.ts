@@ -145,7 +145,7 @@ export class SublimationEffectsService {
         applyEffectFn({ id: IdActionsEnum.BOOST_PW, value: -1, params: [] });
       } else if (id === IdSublimationEnum.SECRET_DE_LA_VIE) {
         const maitriseSoin = recapValue.find(rs => rs.id === IdActionsEnum.MAITRISES_SOIN)?.value ?? 0;
-        applyEffectFn({ id: IdActionsEnum.SOINS_REALISE, value: - maitriseSoin, params: [] });
+        applyEffectFn({ id: IdActionsEnum.MAITRISES_SOIN, value: - maitriseSoin, params: [] });
         applyEffectFn({ id: IdActionsEnum.SOINS_REALISE, value: 10, params: [] });
       } else if (id === IdSublimationEnum.TACLE_BERSERK) {
         applyEffectFn({ id: IdActionsEnum.TACLE, value: 50 * levelSubli * level, params: [] });
@@ -198,8 +198,9 @@ export class SublimationEffectsService {
         applyEffectFn({ id: IdActionsEnum.SOINS_REALISE, value: 20, params: [] });
       } else if (id === IdSublimationEnum.ENGAGEMENT) {
         const maitriseSoin = recapValue.find(rs => rs.id === IdActionsEnum.MAITRISES_SOIN)?.value ?? 0;
-        applyEffectFn({ id: IdActionsEnum.MAITRISES_SOIN, value: -maitriseSoin, params: [] });
-        applyEffectFn({ id: IdActionsEnum.SOINS_REALISE, value: 30, params: [] });
+        if (maitriseSoin <= 0) {
+          applyEffectFn({ id: IdActionsEnum.SOINS_REALISE, value: 30, params: [] });
+        }
       } else if (id === IdSublimationEnum.EXCES) {
         applyEffectFn({ id: IdActionsEnum.DI, value: -10, params: [] });
       } else if (id === IdSublimationEnum.EXCES_II) {
